@@ -1,0 +1,31 @@
+{
+  "plan": {
+    "width": 12.0,
+    "height": 8.0
+  },
+  "smoothing": {
+    "window": 12,
+    "emaAlpha": 0.25,
+    "maxAgeSeconds": 3.0
+  },
+  "maxRangeMeters": 15.0,
+  "defaults": {
+    "refRssi": -40.0,
+    "pathLossExponent": 2.6
+  },
+  "anchors": [
+    {
+      "id": "TAG-01",
+      "name": "RDL-RGBTag  major1-minor2",
+      "protocol": "ibeacon",
+      "uuid": "FDA50693-A4E2-4FB1-AFCF-C6EB07647825",
+      "major": 1,
+      "minor": 2,
+      "x": 0.6,
+      "y": 7.4,
+      "refRssi": -40.0,
+      "pathLossExponent": 2.6,
+      "biasDb": 0.0
+    }
+  ]
+}

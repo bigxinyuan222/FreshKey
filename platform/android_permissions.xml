@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  把下面这一段放到 android/app/src/main/AndroidManifest.xml 的 <manifest> 标签内，
+  与 <application> 同级（通常放在 <application> 之前）。
+
+  注意：BLUETOOTH_SCAN 故意不加 android:usesPermissionFlags="neverForLocation"，
+  因为本项目就是用蓝牙信号推算位置，加上该标记后系统会过滤掉可用于定位的扫描结果。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 12 (API 31) 及以上 -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- Android 11 及以下：BLE 扫描需要位置权限 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <!-- 声明依赖 BLE 硬件 -->
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true" />
+
+    <!--
+      minSdkVersion 建议 >= 21（flutter_blue_plus 要求）。
+      在 android/app/build.gradle 里确认：defaultConfig { minSdkVersion 21 }
+    -->
+</manifest>
